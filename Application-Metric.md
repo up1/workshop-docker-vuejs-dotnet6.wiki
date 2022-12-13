@@ -25,7 +25,7 @@ Build and Run project
 
 ## Step 2 :: Start [prometheus](https://prometheus.io/) (metric server)
 ```
-$docker container run -p 9090:9090 --link demo-metric:demo-metric -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+$docker container run -p 9090:9090 --link demo-metric:demo-metric -v $(pwd)/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
 ```
 
 Open url=http://localhost:9090/ in browser
