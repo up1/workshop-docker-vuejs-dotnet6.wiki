@@ -1,1 +1,2 @@
-Welcome to the workshop-docker-vuejs-dotnet6 wiki!
+# List of workshops
+* [Application metric](Application-Metric)
