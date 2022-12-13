@@ -23,10 +23,24 @@ app.UseMetricServer();
 Build and Run project
 * https://localhost:7174/metrics
 
+Step server !!
+
 ## Step 2 :: Start [prometheus](https://prometheus.io/) (metric server)
 ```
-$docker container run -p 9090:9090 --link demo-metric:demo-metric -v $(pwd)/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+$docker-compose build
+
+$docker-compose up -d
+
+$docker-compose ps
+NAME                      COMMAND                  SERVICE             STATUS              PORTS
+demo-api-prometheus-1     "/bin/prometheus --c…"   prometheus          running             0.0.0.0:9090->9090/tcp
+demo-api-user_service-1   "dotnet user_service…"   user_service        running             0.0.0.0:88
 ```
 
-Open url=http://localhost:9090/ in browser
+* Open url=http://localhost:9090/ in browser
+
+### Call api and metric
+* http://localhost:8888/metrics
+* http://localhost:8888/v1/users
+* http://localhost:8888/v1/users/1
 
