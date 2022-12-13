@@ -12,7 +12,21 @@
 
 Edit file `Program.cs`
 ```
+using Prometheus;
+
+
+app.UseHttpMetrics();
+app.UseMetricServer();
 
 ```
 
-## Step 2 ::
+Build and Run project
+* https://localhost:7174/metrics
+
+## Step 2 :: Start [prometheus](https://prometheus.io/) (metric server)
+```
+$docker container run -p 9090:9090 --link demo-metric:demo-metric -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+```
+
+Open url=http://localhost:9090/ in browser
+
